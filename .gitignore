@@ -1,42 +1,84 @@
+# ================================
 # Python
+# ================================
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
 *.pyc
 
-# Virtual environment
+# ================================
+# Virtual environments
+# ================================
 venv/
 ENV/
-.env/
-.envrc
+.venv/
+env/
 
-# VS Code
+# ================================
+# Environment files (secrets)
+# ================================
+.env
+.env.*
+!.env.example   # Allow example env files
+
+# ================================
+# Editors / IDE
+# ================================
 .vscode/
+.idea/
 
-# OS files
+# ================================
+# OS-specific files
+# ================================
 .DS_Store
 Thumbs.db
 
+# ================================
 # Logs
+# ================================
 *.log
+*.out
+*.err
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Others
+# ================================
+# Databases / SQLite
+# ================================
 *.sqlite3
 *.db
 *.bak
+
+# ================================
+# Jupyter
+# ================================
+.ipynb_checkpoints/
+
+# ================================
+# Others / Temp
+# ================================
 *.swp
 *.swo
 *.tmp
 *.orig
 
-# Test output
+# ================================
+# Test / Coverage
+# ================================
 htmlcov/
 .coverage
 .tox/
+pytest_cache/
 
+# ================================
 # Docker
+# ================================
 *.pid
+
+# ================================
+# Node / Frontend (if using React/Next)
+# ================================
+node_modules/
+dist/
+build/
+.cache/
+.next/

@@ -27,3 +27,9 @@ pypdf==3.15.1
 
 # Additional utilities
 tqdm==4.66.4
+# Add these to your existing requirements
+python-multipart==0.0.6  # For file uploads
+Pillow==10.1.0  # For image processing
+pytesseract==0.3.10  # For OCR
+docx2txt==0.8  # For Word document processing
+psutil

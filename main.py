@@ -26,6 +26,7 @@ from langchain.prompts import PromptTemplate
 from langchain_groq import ChatGroq
 from pinecone import Pinecone, ServerlessSpec
 
+from fastapi.middleware.cors import CORSMiddleware
 # Additional imports for different file types
 try:
     from PIL import Image
@@ -43,6 +44,9 @@ except ImportError:
     print("Warning: docx2txt not available. Word document processing disabled.")
 
 load_dotenv()
+
+
+
 
 # =============================================================================
 # MEMORY MANAGEMENT UTILITIES
@@ -139,6 +143,13 @@ app = FastAPI(
     title="Enhanced RAG API with Text Generation & Translation", 
     version="3.0.0",
     lifespan=lifespan
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # or ["*"] for development
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 security = HTTPBearer()
 
@@ -1241,3 +1252,5 @@ async def summarize_text_endpoint(
         error_msg = f"Error summarizing text: {str(e)}"
         print(error_msg)
         raise HTTPException(status_code=500, detail=error_msg)
+    
+   
